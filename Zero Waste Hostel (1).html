@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero Waste Hostel – Reduce Food Wastage</title>
+<style>
+:root{--bg:#f6faf4;--card:#fff;--text:#1d2b1f;--muted:#5d6e60;--green:#2e7d32;--green2:#e3f2e1;--accent:#f9a825;--red:#d84315;--border:#d9e6d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b261d;--text:#e8f2e8;--muted:#9bb09d;--green:#66bb6a;--green2:#223a25;--border:#2d3f30}}
+:root[data-theme="dark"]{--bg:#121a14;--card:#1b261d;--text:#e8f2e8;--muted:#9bb09d;--green:#66bb6a;--green2:#223a25;--border:#2d3f30}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#2e7d32,#558b2f);color:#fff;padding:44px 0 36px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,6vw,2.6rem)}
+header p{margin:0 auto 18px;max-width:560px;opacity:.95}
+.btn{display:inline-block;background:var(--accent);color:#222;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--green);color:#fff}
+section{padding:30px 0}
+h2{margin:0 0 6px;font-size:1.5rem}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:1.8rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+label{display:block;font-size:.9rem;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.chk label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0}
+.chk input{width:auto}
+.bar{height:14px;background:var(--green2);border-radius:8px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:8px;transition:width .4s}
+.bar i.hi{background:var(--red)}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tips .card h3{margin:0 0 4px;font-size:1.05rem}
+.tips .card p{margin:0;color:var(--muted);font-size:.93rem}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
+.msg{color:var(--green);font-weight:600;min-height:1.4em;margin-top:8px}
+.link{background:none;border:0;color:var(--red);cursor:pointer;font-size:.85rem;padding:0}
+footer{text-align:center;color:var(--muted);padding:26px 16px;font-size:.88rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div style="font-size:2.6rem">🍽️🌱</div>
+<h1>Zero Waste Hostel</h1>
+<p>Take what you can eat, eat what you take. Together we can stop food wastage in our hostel mess.</p>
+<a class="btn" href="#log">Track Waste</a> <a class="btn g" href="#meals" style="border:2px solid #fff">Tell Mess Your Meals</a>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Why it matters</h2>
+<p class="sub">Every plate wasted also wastes water, gas, money and effort.</p>
+<div class="grid">
+<div class="card stat"><b>1/3</b><span>of all food produced worldwide is wasted</span></div>
+<div class="card stat"><b>₹</b><span>wasted food = extra mess bill for everyone</span></div>
+<div class="card stat"><b>🌍</b><span>rotting food releases methane gas</span></div>
+</div>
+</section>
+
+<section id="log">
+<h2>Daily Waste Tracker</h2>
+<p class="sub">Mess staff / student volunteers: record how much food was cooked and how much was left over.</p>
+<div class="card">
+<div class="row">
+<div><label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></div>
+<div><label for="date">Date</label><input type="date" id="date"></div>
+<div><label for="cooked">Food cooked (kg)</label><input type="number" id="cooked" min="0" step="0.1" placeholder="e.g. 40"></div>
+<div><label for="wasted">Food wasted (kg)</label><input type="number" id="wasted" min="0" step="0.1" placeholder="e.g. 6"></div>
+</div>
+<div style="margin-top:12px"><button class="btn g" id="addLog">Add Record</button> <button class="link" id="clearLog">Clear all</button></div>
+<div class="msg" id="logMsg"></div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card stat"><b id="tCooked">0</b><span>kg cooked</span></div>
+<div class="card stat"><b id="tWasted">0</b><span>kg wasted</span></div>
+<div class="card stat"><b id="tPct">0%</b><span>waste percentage</span></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<strong>Waste % by meal</strong>
+<div id="bars" style="margin-top:8px"></div>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Meal</th><th>Cooked</th><th>Wasted</th><th>%</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub" id="empty" style="margin-top:10px">No records yet. Add your first one above.</p>
+</div>
+</section>
+
+<section id="meals">
+<h2>Tomorrow's Meal Count</h2>
+<p class="sub">Going out or skipping a meal? Tell the mess so they cook only what is needed.</p>
+<div class="card">
+<div class="row">
+<div><label for="sname">Your name</label><input id="sname" placeholder="Name"></div>
+<div><label for="sroom">Room no.</label><input id="sroom" placeholder="e.g. B-214"></div>
+</div>
+<label>I will EAT tomorrow's:</label>
+<div class="chk">
+<label><input type="checkbox" value="Breakfast" checked> Breakfast</label>
+<label><input type="checkbox" value="Lunch" checked> Lunch</label>
+<label><input type="checkbox" value="Dinner" checked> Dinner</label>
+</div>
+<button class="btn g" id="addMeal">Submit</button>
+<div class="msg" id="mealMsg"></div>
+<div class="grid" style="margin-top:10px">
+<div class="card stat"><b id="cB">0</b><span>Breakfast</span></div>
+<div class="card stat"><b id="cL">0</b><span>Lunch</span></div>
+<div class="card stat"><b id="cD">0</b><span>Dinner</span></div>
+</div>
+<p class="sub" style="margin-top:10px;font-size:.85rem">Counts are saved on this device only (demo). Connect a database to share across all students.</p>
+</div>
+</section>
+
+<section>
+<h2>How we reduce wastage</h2>
+<p class="sub">Simple habits that make a big difference.</p>
+<div class="tips">
+<div class="card"><h3>🥄 Take small, come back</h3><p>Serve less first. Take a second helping only if you need it.</p></div>
+<div class="card"><h3>📋 Cook by headcount</h3><p>Use the meal count above so the mess cooks the right quantity.</p></div>
+<div class="card"><h3>⚖️ Weigh &amp; review weekly</h3><p>Track waste every meal and discuss the worst days with the mess committee.</p></div>
+<div class="card"><h3>🍲 Menu feedback</h3><p>Dishes that are always left over should be improved or replaced.</p></div>
+<div class="card"><h3>🤝 Share surplus</h3><p>Pack safe, untouched extra food and give it to a nearby NGO or food bank.</p></div>
+<div class="card"><h3>🪱 Compost the rest</h3><p>Turn unavoidable scraps into compost for the campus garden.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Our Pledge</h2>
+<div class="card" style="text-align:center">
+<p style="margin-top:0">"I will not waste food. I will take only what I can finish."</p>
+<button class="btn g" id="pledge">I Take the Pledge 🙌</button>
+<div class="msg" id="pledgeMsg"></div>
+</div>
+</section>
+</main>
+<footer>Zero Waste Hostel · A college project to reduce food wastage 🌱</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var logs=load('fw_logs',[]),meals=load('fw_meals',[]),pledges=load('fw_pledge',0);
+$('date').value=new Date().toISOString().slice(0,10);
+
+function renderLog(){
+ var c=0,w=0,by={Breakfast:[0,0],Lunch:[0,0],Dinner:[0,0]};
+ logs.forEach(function(l){c+=l.c;w+=l.w;by[l.m][0]+=l.c;by[l.m][1]+=l.w});
+ $('tCooked').textContent=c.toFixed(1);$('tWasted').textContent=w.toFixed(1);
+ $('tPct').textContent=(c?(w/c*100).toFixed(1):0)+'%';
+ var h='';Object.keys(by).forEach(function(m){
+  var p=by[m][0]?by[m][1]/by[m][0]*100:0;
+  h+='<div style="display:flex;justify-content:space-between;font-size:.9rem"><span>'+m+'</span><span>'+p.toFixed(1)+'%</span></div><div class="bar"><i class="'+(p>15?'hi':'')+'" style="width:'+Math.min(p,100)+'%"></i></div>';
+ });
+ $('bars').innerHTML=h;
+ $('empty').style.display=logs.length?'none':'block';
+ $('rows').innerHTML=logs.slice().reverse().map(function(l,i){
+  var idx=logs.length-1-i;
+  return '<tr><td>'+l.d+'</td><td>'+l.m+'</td><td>'+l.c+' kg</td><td>'+l.w+' kg</td><td>'+(l.w/l.c*100).toFixed(1)+'%</td><td><button class="link" data-i="'+idx+'">Delete</button></td></tr>';
+ }).join('');
+}
+$('addLog').onclick=function(){
+ var c=parseFloat($('cooked').value),w=parseFloat($('wasted').value);
+ if(!(c>0)||isNaN(w)||w<0||w>c){$('logMsg').style.color='var(--red)';$('logMsg').textContent='Enter valid numbers (wasted cannot be more than cooked).';return}
+ logs.push({d:$('date').value,m:$('meal').value,c:c,w:w});save('fw_logs',logs);
+ $('cooked').value='';$('wasted').value='';
+ $('logMsg').style.color='var(--green)';$('logMsg').textContent='Record added ✔';renderLog();
+};
+$('rows').onclick=function(e){var i=e.target.getAttribute('data-i');if(i!==null){logs.splice(+i,1);save('fw_logs',logs);renderLog()}};
+$('clearLog').onclick=function(){if(confirm('Delete all records?')){logs=[];save('fw_logs',logs);renderLog()}};
+
+function renderMeals(){
+ var n={Breakfast:0,Lunch:0,Dinner:0};
+ meals.forEach(function(s){s.m.forEach(function(x){n[x]++})});
+ $('cB').textContent=n.Breakfast;$('cL').textContent=n.Lunch;$('cD').textContent=n.Dinner;
+}
+$('addMeal').onclick=function(){
+ var name=$('sname').value.trim();
+ if(!name){$('mealMsg').style.color='var(--red)';$('mealMsg').textContent='Please enter your name.';return}
+ var sel=[].slice.call(document.querySelectorAll('#meals .chk input:checked')).map(function(x){return x.value});
+ meals=meals.filter(function(s){return s.n.toLowerCase()!==name.toLowerCase()});
+ meals.push({n:name,r:$('sroom').value,m:sel});save('fw_meals',meals);
+ $('mealMsg').style.color='var(--green)';$('mealMsg').textContent='Thanks '+name+'! Mess will cook accordingly ✔';renderMeals();
+};
+function renderPledge(){$('pledgeMsg').textContent=pledges?pledges+' pledge(s) taken on this device. Thank you! 🌱':''}
+$('pledge').onclick=function(){pledges++;save('fw_pledge',pledges);renderPledge()};
+renderLog();renderMeals();renderPledge();
+})();
+</script>
+</body>
+</html>
